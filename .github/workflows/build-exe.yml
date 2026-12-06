@@ -1,10 +1,17 @@
 # Builds Save Recap for Windows, Mac and Linux whenever you push, or on demand from the
 # Actions tab ("Run workflow"). Download the results from the run's Artifacts section.
+# To publish a release: Actions > Build Save Recap > Run workflow, type a version such as
+# v0.12.4, and run. All three builds are attached to a new release with that name.
 name: Build Save Recap
 
 on:
   push:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Publish a release with this version (for example v0.12.4). Leave empty to only build."
+        required: false
+        default: ""
 
 env:
   HIDDEN: >-
@@ -86,3 +93,30 @@ jobs:
         with:
           name: Save-Recap-Linux
           path: dist/Save-Recap-Linux.tar.gz
+
+  release:
+    needs: [windows, mac, linux]
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.version != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.event.inputs.version }}
+        run: |
+          cp "out/Save-Recap-Windows/Save Recap.exe" .
+          cp out/Save-Recap-Mac/Save-Recap-Mac.zip out/Save-Recap-Linux/Save-Recap-Linux.tar.gz .
+          cat > notes.md <<'EOF'
+          **Downloads**
+          - **Windows:** `Save Recap.exe`. If Windows says it protected your PC, click More info, then Run anyway.
+          - **Mac:** `Save-Recap-Mac.zip`. Unzip it, then right-click Save Recap.app and choose Open the first time.
+          - **Linux / Steam Deck:** `Save-Recap-Linux.tar.gz`. Extract it and run `save-recap`.
+          EOF
+          gh release create "$VERSION" "Save Recap.exe" Save-Recap-Mac.zip Save-Recap-Linux.tar.gz \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Save Recap ${VERSION#v}" \
+            --notes-file notes.md --generate-notes --latest
