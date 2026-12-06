@@ -56,11 +56,11 @@ Works with **Steam, Epic, GOG, the Rockstar Launcher and the Xbox app (Game Pass
 
 ## Download
 
-1. Open the **[Actions](../../actions)** tab and click the latest green ✔ run.
-2. Under **Artifacts**, download the build for your system:
-   - **Windows:** `Save-Recap-Windows` → run `Save Recap.exe`
-   - **Mac:** `Save-Recap-Mac` → open `Save Recap.app` (the first time, right-click it and choose **Open**)
-   - **Linux / Steam Deck:** `Save-Recap-Linux` → run `save-recap` (`install_linux_shortcut.sh` adds it to your app menu)
+Grab the latest version from **[Releases](../../releases/latest)**:
+
+- **Windows:** `Save Recap.exe`. Windows may show a "protected your PC" warning the first time, because the app isn't signed. Click **More info → Run anyway**.
+- **Mac:** `Save-Recap-Mac.zip`. Unzip it, then right-click **Save Recap.app** and choose **Open** the first time.
+- **Linux / Steam Deck:** `Save-Recap-Linux.tar.gz`. Extract it and run `save-recap`. `install_linux_shortcut.sh` adds it to your app menu.
 
 Then pick a game, pick a character or save slot, and read your recap. It finds your saves on its own. If they're somewhere unusual, use **Add a save folder**.
 
