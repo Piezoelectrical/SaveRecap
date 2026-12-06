@@ -1,49 +1,86 @@
+<div align="center">
+
+<img src="icon.png" width="112" alt="Save Recap icon">
+
 # Save Recap
 
 **Pick up where you left off.**
 
-You haven't touched a game in months. You load your save and have no idea who that character is, why you're standing in this town, what you were trying to do, or how your build was meant to play. Save Recap reads your save files and gives you a "previously on…" recap in a few seconds, so you can jump back in instead of starting over.
+A "previously on…" for your games, read straight from your save files.
 
-It's made for people whose gaming time comes in bursts: parents, busy schedules, anyone with a backlog of half-finished 60-hour games.
+![Windows](https://img.shields.io/badge/Windows-supported-1b1e25?style=flat-square&logo=windows&logoColor=e3b25a)
+![macOS](https://img.shields.io/badge/macOS-supported-1b1e25?style=flat-square&logo=apple&logoColor=e3b25a)
+![Linux](https://img.shields.io/badge/Linux%20%26%20Steam%20Deck-supported-1b1e25?style=flat-square&logo=linux&logoColor=e3b25a)
+![Read-only](https://img.shields.io/badge/your%20saves-read--only-3fb27f?style=flat-square)
+![Offline](https://img.shields.io/badge/runs-100%25%20offline-7fb4ff?style=flat-square)
 
-## What it tells you
+<!-- VIDEO: on GitHub, edit this file, drag your exported MP4 onto the next line, and the link GitHub inserts becomes a video player. Then delete this comment. -->
 
-- **Where you are:** the act, chapter or area, your current main quest and objective, and how far through the story you are.
-- **The story so far:** a short summary of what has happened up to your current point and no further. A **Spoilers** checkbox decides whether big twists are named or kept vague.
-- **Your last session:** what changed the last time you played: quests finished, levels gained, places reached.
-- **Your character or party:** level, class and build, with a one-line reminder of how they play.
-- **Choices you made:** key decisions recorded in the save, where the game tracks them.
-- **Side quests worth doing next:** your quests in progress, ranked by value for your time (nearby, nearly finished, or about to become unavailable). A **Side quests** checkbox shows or hides them.
-- **Guides:** links to wiki and video walkthroughs for exactly where you are.
+</div>
+
+---
+
+## Why
+
+You haven't touched a game in months. You load your save and have no idea who that character is, why you're standing in this town, what you were trying to do, or how your build was meant to play.
+
+**Save Recap reads your save and tells you, in seconds**, so you can jump back in instead of starting over. It's made for people whose gaming time comes in bursts: parents, busy schedules, anyone with a backlog of half-finished 60-hour games.
+
+## What you get
+
+| | |
+|---|---|
+| 📍 **Where you are** | The act, chapter or area, your current main quest and objective, and how far through the story you are |
+| 📖 **The story so far** | A short summary up to your current point and no further. One **Spoilers** tick decides whether twists are named or kept vague |
+| 🕹️ **Your last session** | What changed the last time you played: quests finished, levels gained, places reached |
+| 🧙 **Your party** | Level, class and build, with a one-line reminder of how each one plays |
+| ⚖️ **Choices you made** | Key decisions recorded in the save, where the game tracks them |
+| ⭐ **Side quests worth doing next** | Quests in progress, ranked **High / Medium / Low** by value for your time: nearby, nearly done, or about to disappear |
+| 🔗 **Guides** | Wiki and video walkthrough links for exactly where you are |
 
 ## Supported games
 
-| Game | Highlights |
+| Game | What it reads |
 |---|---|
-| **Cyberpunk 2077** | Story position, choices, side jobs, multiple characters, modded-save warning |
+| **Baldur's Gate 3** | Act and area, party, full quest journal with real quest names, companion stories, co-op |
+| **Cyberpunk 2077** | Story position, choices, side jobs, several characters, modded-save note |
 | **Clair Obscur: Expedition 33** | Act and chapter, party levels, last session, side quests |
 | **Stardew Valley** | Calendar, Community Center bundles, skills, friendships, your last in-game day |
-| **Grand Theft Auto V** | Story chapter and completion %, Legacy and Enhanced editions |
-| **Baldur's Gate 3** | Party, act and area, full quest journal with real quest names, companion stories, co-op |
+| **Grand Theft Auto V** | Story position and completion %, Legacy and Enhanced editions |
 
-Works with Steam, Epic, GOG, the Rockstar Launcher and the Xbox app (Game Pass), on **Windows, Mac and Linux** (including Steam Deck via Proton).
+Works with **Steam, Epic, GOG, the Rockstar Launcher and the Xbox app (Game Pass)**.
+
+## Download
+
+1. Open the **[Actions](../../actions)** tab and click the latest green ✔ run.
+2. Under **Artifacts**, download the build for your system:
+   - **Windows:** `Save-Recap-Windows` → run `Save Recap.exe`
+   - **Mac:** `Save-Recap-Mac` → open `Save Recap.app` (the first time, right-click it and choose **Open**)
+   - **Linux / Steam Deck:** `Save-Recap-Linux` → run `save-recap` (`install_linux_shortcut.sh` adds it to your app menu)
+
+Then pick a game, pick a character or save slot, and read your recap. It finds your saves on its own. If they're somewhere unusual, use **Add a save folder**.
 
 ## Safe and private
 
-- **Read-only:** it never changes your saves.
-- **Runs entirely on your computer:** nothing is uploaded.
-- **Finds your saves on its own.** If they're somewhere unusual, point it at the folder.
-
-## Getting started
-
-- **Windows:** double-click `Save Recap.exe` (or `Save Recap.pyw` if you're running from source).
-- **Mac:** open `Save Recap.app` (or `Save Recap.command`). The first time, right-click it and choose Open.
-- **Linux:** run `save-recap` (or `./save-recap.sh`).
-
-Pick a game, pick a character or save slot, and read your recap.
+- 🔒 **Read-only.** It never changes your saves.
+- 💻 **Runs entirely on your computer.** Nothing is uploaded, and no account is needed.
+- 🎮 **No game text is shipped.** Baldur's Gate 3 quest names come from your own install.
 
 ## Good to know
 
-- Recaps are only as detailed as each game's save file. Some games record more than others (GTA V, for example, only exposes the last mission and completion %).
-- Story summaries are short and written to avoid spoilers past your current point. Guide links can contain spoilers.
-- Built in Python with no extra installs. See `README.txt` for technical details and how to build it yourself.
+- Recaps are only as detailed as each game's save file. GTA V, for example, only exposes the last mission and completion %.
+- Story summaries stop at your current point. Guide links can contain spoilers.
+
+<details>
+<summary><b>Run from source or build it yourself</b></summary>
+
+Needs Python 3.10 or newer, with no extra packages.
+
+```bash
+python save_recap.py                    # opens the app
+python save_recap.py --game bg3 --list  # terminal version
+```
+
+To build: `build_exe.bat` (Windows), `build_mac.sh` (Mac) or `build_linux.sh` (Linux). Every push to this repository also builds all three automatically (see the Actions tab). `README.txt` has the technical details.
+
+</details>
