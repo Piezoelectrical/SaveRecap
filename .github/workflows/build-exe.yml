@@ -16,7 +16,14 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Get the code
+        shell: bash
+        run: |
+          # This repository uses SHA-256 commit IDs, which actions/checkout@v4 can't fetch.
+          FMT=sha1; [ ${#GITHUB_SHA} -eq 64 ] && FMT=sha256
+          git init --object-format=$FMT -q .
+          git fetch -q --depth=1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -33,7 +40,14 @@ jobs:
   mac:
     runs-on: macos-latest          # Apple Silicon (M1 and newer)
     steps:
-      - uses: actions/checkout@v4
+      - name: Get the code
+        shell: bash
+        run: |
+          # This repository uses SHA-256 commit IDs, which actions/checkout@v4 can't fetch.
+          FMT=sha1; [ ${#GITHUB_SHA} -eq 64 ] && FMT=sha256
+          git init --object-format=$FMT -q .
+          git fetch -q --depth=1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -50,7 +64,14 @@ jobs:
   linux:
     runs-on: ubuntu-22.04          # older base = runs on more distributions, incl. SteamOS
     steps:
-      - uses: actions/checkout@v4
+      - name: Get the code
+        shell: bash
+        run: |
+          # This repository uses SHA-256 commit IDs, which actions/checkout@v4 can't fetch.
+          FMT=sha1; [ ${#GITHUB_SHA} -eq 64 ] && FMT=sha256
+          git init --object-format=$FMT -q .
+          git fetch -q --depth=1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
