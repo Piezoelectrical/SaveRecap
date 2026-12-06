@@ -54,6 +54,10 @@ You haven't touched a game in months. You load your save and have no idea who th
 
 Works with **Steam, Epic, GOG, the Rockstar Launcher and the Xbox app (Game Pass)**.
 
+## Want your game added?
+
+Open an [issue](../../issues/new) with the game's name and attach a save file (zip the save folder first). Saves from several points in the story help most, ideally one early and one late. Save Recap can only support games it has real saves to learn from.
+
 ## Download
 
 Grab the latest version from **[Releases](../../releases/latest)**:
