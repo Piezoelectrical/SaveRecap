@@ -16,6 +16,7 @@ A "previously on…" for your games, read straight from your save files.
 
 
 
+https://github.com/user-attachments/assets/5194b132-d15d-4865-aa69-b07667ee749c
 
 
 
