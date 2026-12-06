@@ -14,7 +14,10 @@ A "previously on…" for your games, read straight from your save files.
 ![Read-only](https://img.shields.io/badge/your%20saves-read--only-3fb27f?style=flat-square)
 ![Offline](https://img.shields.io/badge/runs-100%25%20offline-7fb4ff?style=flat-square)
 
-<!-- VIDEO: on GitHub, edit this file, drag your exported MP4 onto the next line, and the link GitHub inserts becomes a video player. Then delete this comment. -->
+
+
+
+
 
 </div>
 
