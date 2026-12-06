@@ -1,0 +1,67 @@
+# Builds Save Recap for Windows, Mac and Linux whenever you push, or on demand from the
+# Actions tab ("Run workflow"). Download the results from the run's Artifacts section.
+name: Build Save Recap
+
+on:
+  push:
+  workflow_dispatch:
+
+env:
+  HIDDEN: >-
+    --hidden-import games.cyberpunk --hidden-import games.clair_obscur --hidden-import games.stardew
+    --hidden-import games.gta5 --hidden-import games.bg3 --hidden-import xgp --hidden-import platform_paths
+    --hidden-import lspk --hidden-import lsf --hidden-import zstd_py --hidden-import bg3data --hidden-import loca
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        shell: bash
+        run: |
+          python -m pip install --upgrade pyinstaller
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name "Save Recap" --icon icon.ico --add-data "icon.ico;." --paths . $HIDDEN "Save Recap.pyw"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Save-Recap-Windows
+          path: dist/Save Recap.exe
+
+  mac:
+    runs-on: macos-latest          # Apple Silicon (M1 and newer)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: |
+          python -m pip install --upgrade pyinstaller
+          python -m PyInstaller --noconfirm --clean --windowed --name "Save Recap" --icon icon.icns --add-data "icon.png:." --paths . $HIDDEN "Save Recap.pyw"
+          cd dist && ditto -c -k --keepParent "Save Recap.app" "Save-Recap-Mac.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Save-Recap-Mac
+          path: dist/Save-Recap-Mac.zip
+
+  linux:
+    runs-on: ubuntu-22.04          # older base = runs on more distributions, incl. SteamOS
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: |
+          sudo apt-get update && sudo apt-get install -y python3-tk tk-dev
+          python -m pip install --upgrade pyinstaller
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name save-recap --add-data "icon.png:." --paths . $HIDDEN "Save Recap.pyw"
+          cp icon.png install_linux_shortcut.sh dist/
+          cd dist && tar czf Save-Recap-Linux.tar.gz save-recap icon.png install_linux_shortcut.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Save-Recap-Linux
+          path: dist/Save-Recap-Linux.tar.gz
