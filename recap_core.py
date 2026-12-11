@@ -149,7 +149,7 @@ def render_text(r):
 
     sq = r.get("side_quests")
     if sq is not None:
-        L.append(f"SIDE QUESTS ({len(sq['open'])} in progress, {len(sq['done'])} done)")
+        L.append(f"SIDE QUESTS ({len(sq['open'])} in progress, {sq.get('done_count', len(sq['done']))} done)")
         for q in sq["open"]:
             pct = f" {int(q['progress'] * 100)}%" if q.get("progress") is not None else ""
             L.append(f"  [{q['roi']:>6}] {q['name']}{pct}" + (f" -- {q['detail']}" if q.get("detail") else ""))

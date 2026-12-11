@@ -6,6 +6,7 @@ Supported:
     Cyberpunk 2077               (--game cyberpunk)
     Clair Obscur: Expedition 33  (--game e33)
     Stardew Valley               (--game stardew)
+    Dave the Diver               (--game dave)
     Grand Theft Auto V           (--game gta5, Legacy and Enhanced)
     Baldur's Gate 3              (--game bg3)
 
@@ -23,12 +24,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from games import cyberpunk, clair_obscur, stardew, gta5, bg3  # noqa: E402
+from games import cyberpunk, clair_obscur, stardew, gta5, bg3, dave  # noqa: E402
 
-GAMES = [cyberpunk, clair_obscur, stardew, gta5, bg3]
+GAMES = [cyberpunk, clair_obscur, stardew, gta5, bg3, dave]
 ALIASES = {"cyberpunk": cyberpunk, "cp2077": cyberpunk, "cp": cyberpunk,
            "e33": clair_obscur, "clair": clair_obscur, "clairobscur": clair_obscur,
            "expedition33": clair_obscur, "stardew": stardew, "stardewvalley": stardew, "sdv": stardew,
+           "dave": dave, "davethediver": dave, "dtd": dave,
            "gta5": gta5, "gtav": gta5, "gta": gta5, "grandtheftautov": gta5,
            "bg3": bg3, "baldursgate3": bg3, "baldur'sgate3": bg3}
 
@@ -37,7 +39,7 @@ def pick_game(name=None):
     if name:
         g = ALIASES.get(name.lower().replace(" ", "").replace("-", ""))
         if not g:
-            sys.exit(f'Unknown game "{name}". Use: cyberpunk, e33, stardew, gta5 or bg3.')
+            sys.exit(f'Unknown game "{name}". Use: cyberpunk, e33, stardew, gta5, bg3 or dave.')
         return g
     found = [g for g in GAMES if g.find_roots()]
     if not found:
@@ -65,7 +67,7 @@ def main():
             app.main()
             return
     ap = argparse.ArgumentParser(description="Save-file recaps for big games")
-    ap.add_argument("--game", help="cyberpunk, e33, stardew, gta5 or bg3 (default: ask, or the only one found)")
+    ap.add_argument("--game", help="cyberpunk, e33, stardew, gta5, bg3 or dave (default: ask, or the only one found)")
     ap.add_argument("--save", help="one save folder (Cyberpunk) or .sav file (Clair Obscur)")
     ap.add_argument("--root", help="folder that holds all the saves")
     ap.add_argument("--characters", action="store_true", help="list characters / save slots")

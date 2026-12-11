@@ -18,11 +18,11 @@ import tkinter as tk
 from tkinter import ttk, filedialog, font as tkfont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from games import cyberpunk, clair_obscur, stardew, gta5, bg3  # noqa: E402
+from games import cyberpunk, clair_obscur, stardew, gta5, bg3, dave  # noqa: E402
 from platform_paths import source_label  # noqa: E402
 
-GAMES = [cyberpunk, clair_obscur, stardew, gta5, bg3]
-PROFILE_WORD = {"cyberpunk": "character", "e33": "save slot", "stardew": "farm", "gta5": "save", "bg3": "playthrough"}
+GAMES = [cyberpunk, clair_obscur, stardew, gta5, bg3, dave]
+PROFILE_WORD = {"cyberpunk": "character", "e33": "save slot", "stardew": "farm", "gta5": "save", "bg3": "playthrough", "dave": "save slot"}
 APP_TITLE = "Save Recap"
 
 # ---------------------------------------------------------------------------
@@ -86,6 +86,11 @@ def detect_game(folder):
                 return clair_obscur, e
         except OSError:
             continue
+    if dave.slot_files(folder):                      # Dave the Diver SteamSData\<id>
+        return dave, folder
+    for e in entries:                                # Dave the Diver SteamSData (one level up)
+        if e.is_dir() and dave.slot_files(e):
+            return dave, e
     if any(folder.glob("*/*.lsv")):                   # Baldur's Gate 3 ...\Savegames\Story
         return bg3, folder
     if any(folder.glob("*.lsv")):                     # one BG3 save folder
@@ -262,7 +267,7 @@ class SaveRecapApp:
         if not self.sources:
             self.current = None
             self._empty("No saves found yet",
-                        ["Supported: Cyberpunk 2077, Clair Obscur: Expedition 33, Stardew Valley, GTA V and Baldur's Gate 3.",
+                        ["Supported: Cyberpunk 2077, Clair Obscur: Expedition 33, Stardew Valley, GTA V, Baldur's Gate 3 and Dave the Diver.",
                          "If your saves are somewhere unusual, click “Add a save folder…” and pick the "
                          "folder that holds them."])
             return
@@ -323,7 +328,8 @@ class SaveRecapApp:
                          "For Clair Obscur, pick “AppData\\Local\\Sandfall\\Saved\\SaveGames”.",
                          "For Stardew Valley, pick “AppData\\Roaming\\StardewValley\\Saves”.",
                          "For GTA V, pick “Documents\\Rockstar Games\\GTA V\\Profiles” (or “GTAV Enhanced”).",
-                         "For Baldur's Gate 3, pick “AppData\\Local\\Larian Studios\\Baldur's Gate 3\\PlayerProfiles\\Public\\Savegames\\Story”."])
+                         "For Baldur's Gate 3, pick “AppData\\Local\\Larian Studios\\Baldur's Gate 3\\PlayerProfiles\\Public\\Savegames\\Story”.",
+                         "For Dave the Diver, pick “AppData\\LocalLow\\nexon\\DAVE THE DIVER\\SteamSData”."])
             return
         folders = self.settings.setdefault("folders", [])
         if folder not in folders:
@@ -429,7 +435,7 @@ class SaveRecapApp:
         # Who
         who = r.get("who") or {}
         if who.get("party") or who.get("lines"):
-            t.insert("end", "YOUR PARTY\n" if who.get("party") else "WHO YOU ARE\n", "h")
+            t.insert("end", (who.get("party_title") or "YOUR PARTY").upper() + "\n" if who.get("party") else "WHO YOU ARE\n", "h")
             for m in who.get("party", []):
                 t.insert("end", "•  ", "bullet")
                 t.insert("end", m["name"], ("bullet", "bold"))

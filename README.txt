@@ -7,6 +7,7 @@ Supported games
   - Stardew Valley
   - Grand Theft Auto V (Legacy and Enhanced)
   - Baldur's Gate 3
+  - Dave the Diver
 
 Store versions (PC)
   Steam, Epic, GOG, Rockstar Launcher: these share each game's normal save
@@ -17,6 +18,15 @@ Store versions (PC)
   Steam Deck / Linux (Proton): found automatically.
   Consoles (Xbox, PlayStation, Switch): their saves aren't on your PC, so
     they can't be read. Copy them to the PC first if the game allows it.
+
+Dave the Diver note: each GameSave_NN_GD.sav is one save slot (JSON hidden
+with a simple XOR). The recap shows your chapter, main-mission count, in-game
+day, gold, Bei, Cooksta rank and followers, your Bancho Sushi staff, recipes,
+fish and dive records, and what changed since your previous slot. Mission names,
+current steps and rewards are read from your own Dave the Diver install the first
+time (a few seconds) and cached in %APPDATA%\SaveRecap\dave_data.json; side
+missions are then ranked by value for your time. Without the install, missions are
+counted rather than named.
 
 Baldur's Gate 3 note: the recap reads each save's summary (party, classes,
 levels, area, play time, difficulty, co-op, mods) and its quest journal (active
@@ -61,7 +71,7 @@ Ready-made builds (no Python needed)
   time with right-click -> Open. The Mac build is for Apple Silicon (M1 and newer).
 
 Where it looks for saves on Mac and Linux
-  Native games: Cyberpunk 2077 and Baldur's Gate 3 on Mac, Stardew Valley on Mac/Linux.
+  Native games: Cyberpunk 2077, Baldur's Gate 3 and Dave the Diver on Mac, Stardew Valley on Mac/Linux.
   Windows games run through Steam's Proton (Linux, Steam Deck): found in every Steam
   library, including Flatpak and Snap installs of Steam.
 
@@ -87,6 +97,8 @@ Files
   platform_paths.py      where save folders live (moved folders, OneDrive, Proton)
   xgp.py                 reads Xbox app (Game Pass) save containers
   games\bg3.py           Baldur's Gate 3
+  games\dave.py          Dave the Diver
+  davedata.py, unityfs.py read mission names from your Dave the Diver install
   lspk.py, lsf.py        read Larian save packages and resources (BG3)
   bg3data.py, loca.py    read quest names/text from your BG3 install
   zstd_py.py             zstd/LZ4 decompression without extra installs

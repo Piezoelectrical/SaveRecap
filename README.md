@@ -14,11 +14,7 @@ A "previously on…" for your games, read straight from your save files.
 ![Read-only](https://img.shields.io/badge/your%20saves-read--only-3fb27f?style=flat-square)
 ![Offline](https://img.shields.io/badge/runs-100%25%20offline-7fb4ff?style=flat-square)
 
-
-
-https://github.com/user-attachments/assets/5194b132-d15d-4865-aa69-b07667ee749c
-
-
+<!-- VIDEO: on GitHub, edit this file, drag your exported MP4 onto the next line, and the link GitHub inserts becomes a video player. Then delete this comment. -->
 
 </div>
 
@@ -51,20 +47,17 @@ You haven't touched a game in months. You load your save and have no idea who th
 | **Clair Obscur: Expedition 33** | Act and chapter, party levels, last session, side quests |
 | **Stardew Valley** | Calendar, Community Center bundles, skills, friendships, your last in-game day |
 | **Grand Theft Auto V** | Story position and completion %, Legacy and Enhanced editions |
+| **Dave the Diver** | Chapter, current main mission and step, side missions ranked with rewards, gold and Bei, Cooksta rank, your sushi bar crew, dive records, last session |
 
 Works with **Steam, Epic, GOG, the Rockstar Launcher and the Xbox app (Game Pass)**.
 
-## Want your game added?
-
-Open an [issue](../../issues/new) with the game's name and attach a save file (zip the save folder first). Saves from several points in the story help most, ideally one early and one late. Save Recap can only support games it has real saves to learn from.
-
 ## Download
 
-Grab the latest version from **[Releases](../../releases/latest)**:
-
-- **Windows:** `Save Recap.exe`. Windows may show a "protected your PC" warning the first time, because the app isn't signed. Click **More info → Run anyway**.
-- **Mac:** `Save-Recap-Mac.zip`. Unzip it, then right-click **Save Recap.app** and choose **Open** the first time.
-- **Linux / Steam Deck:** `Save-Recap-Linux.tar.gz`. Extract it and run `save-recap`. `install_linux_shortcut.sh` adds it to your app menu.
+1. Open the **[Actions](../../actions)** tab and click the latest green ✔ run.
+2. Under **Artifacts**, download the build for your system:
+   - **Windows:** `Save-Recap-Windows` → run `Save Recap.exe`
+   - **Mac:** `Save-Recap-Mac` → open `Save Recap.app` (the first time, right-click it and choose **Open**)
+   - **Linux / Steam Deck:** `Save-Recap-Linux` → run `save-recap` (`install_linux_shortcut.sh` adds it to your app menu)
 
 Then pick a game, pick a character or save slot, and read your recap. It finds your saves on its own. If they're somewhere unusual, use **Add a save folder**.
 
@@ -72,7 +65,7 @@ Then pick a game, pick a character or save slot, and read your recap. It finds y
 
 - 🔒 **Read-only.** It never changes your saves.
 - 💻 **Runs entirely on your computer.** Nothing is uploaded, and no account is needed.
-- 🎮 **No game text is shipped.** Baldur's Gate 3 quest names come from your own install.
+- 🎮 **No game text is shipped.** Baldur's Gate 3 and Dave the Diver mission names come from your own install.
 
 ## Good to know
 
