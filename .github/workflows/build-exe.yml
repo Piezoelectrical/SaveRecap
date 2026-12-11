@@ -16,9 +16,9 @@ on:
 env:
   HIDDEN: >-
     --hidden-import games.cyberpunk --hidden-import games.clair_obscur --hidden-import games.stardew
-    --hidden-import games.gta5 --hidden-import games.bg3 --hidden-import xgp --hidden-import platform_paths
+    --hidden-import games.gta5 --hidden-import games.bg3 --hidden-import games.dave
+    --hidden-import davedata --hidden-import unityfs --hidden-import xgp --hidden-import platform_paths
     --hidden-import lspk --hidden-import lsf --hidden-import zstd_py --hidden-import bg3data --hidden-import loca
-
 jobs:
   windows:
     runs-on: windows-latest
