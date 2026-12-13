@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icon.png" width="112" alt="Save Recap icon">
+
 
 # Save Recap
 
